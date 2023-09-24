@@ -123,8 +123,7 @@ relay.send(pyinsim.ISP_TINY, ReqI=255, SubT=pyinsim.TINY_NCN)
 # Run pyinsim.
 pyinsim.run()
 ```
-
-# OutSim and OutGauge
+## OutSim and OutGauge
 
 pyinsim makes it easy to deal with Out{"*"} packets by requiring very little code. While InSim uses TCP to handle its connection, OutSim and OutGauge instead use UDP. This means that they are stateless and you must define a timeout period. The timeout is the number of seconds that pyinsim will wait after a packet has been received before timing out. 
 
@@ -146,7 +145,7 @@ OutGauge ID 0          : if not zero, adds an identifier to the packet
 }}
 An important note to remember is that both OutSim and OutGauge only work if you are using **cockpit view** in the game. When viewing a car from an external view no packets are sent.
 
-## OutSim Example
+### OutSim Example
 
 
 In the example we initialize OutSim and use Pythons build-in {{vars()}} function to dump the content of each packet to the standard output.
@@ -164,7 +163,7 @@ pyinsim.outsim('127.0.0.1', 30000, outinsim_handler, 30.0)
 pyinsim.run()
 ```
 
-## OutGauge Example
+### OutGauge Example
 
 
 Using OutGauge is almost identical.
@@ -182,7 +181,7 @@ pyinsim.outgauge('127.0.0.1', 30000, outgauge_handler, 30.0)
 pyinsim.run()
 ```
 
-## Using OutSim and OutGauge with InSim.
+### Using OutSim and OutGauge with InSim.
 
 
 It is possible to receive OutSim and OutGauge packets while using InSim by specifying a separate UDP port when initializing the InSim connection. This example shows you how to enable OutGauge packets by sending a {{SMALL_SSG}} packet to InSim.
