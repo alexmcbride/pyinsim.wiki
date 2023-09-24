@@ -1,8 +1,8 @@
-# InSim Tutorial
+# Pyinsim Tutorial
 
 Here are several examples of using the library.
 
-## Hello, InSim!
+## InSim
 
 The simplest pyinsim program. We initialize InSim and send the message 'Hello, InSim!' to the game chat.
 
