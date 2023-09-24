@@ -20,7 +20,7 @@ insim.sendm('Hello, InSim!')
 pyinsim.run()
 ```
 
-Note that we are calling {{sendm(msg)}} to send the message, this is a convenience method that pyinsim provides. We could also have written this code in a slightly more verbose way.
+Note that we are calling `sendm(msg)` to send the message, this is a convenience method that pyinsim provides. We could also have written this code in a slightly more verbose way.
 
 ```
 import pyinsim
@@ -125,30 +125,32 @@ pyinsim.run()
 ```
 ## OutSim and OutGauge
 
-pyinsim makes it easy to deal with Out{"*"} packets by requiring very little code. While InSim uses TCP to handle its connection, OutSim and OutGauge instead use UDP. This means that they are stateless and you must define a timeout period. The timeout is the number of seconds that pyinsim will wait after a packet has been received before timing out. 
+pyinsim makes it easy to deal with OutSim or OutGauge packets by requiring very little code. While InSim uses TCP to handle its connection, OutSim and OutGauge instead use UDP. This means that they are stateless and you must define a timeout period. The timeout is the number of seconds that pyinsim will wait after a packet has been received before timing out. 
 
-Before you can use OutSim or OutGauge you must initialize their respective systems within LFS. The various settings can be set in the {{LFS\cfg.txt}} file, where you will see sections resembling the following:
+Before you can use OutSim or OutGauge you must initialize their respective systems within LFS. The various settings can be set in the `LFS\cfg.txt` file, where you will see sections resembling the following:
 
-{{
+```
 OutSim Mode 0        : 0-off 1-driving 2-driving+replay
 OutSim Delay 1       : minimum delay between packets (100ths of a sec)
 OutSim IP 0.0.0.0    : IP address to send the UDP packet
 OutSim Port 0        : IP port
 OutSim ID 0          : if not zero, adds an identifier to the packet
-}}
-{{
+```
+
+```
 OutGauge Mode 0        : 0-off 1-driving 2-driving+replay
 OutGauge Delay 1       : minimum delay between packets (100ths of a sec)
 OutGauge IP 0.0.0.0    : IP address to send the UDP packet
 OutGauge Port 0        : IP port
 OutGauge ID 0          : if not zero, adds an identifier to the packet
-}}
+```
+
 An important note to remember is that both OutSim and OutGauge only work if you are using **cockpit view** in the game. When viewing a car from an external view no packets are sent.
 
 ### OutSim Example
 
 
-In the example we initialize OutSim and use Pythons build-in {{vars()}} function to dump the content of each packet to the standard output.
+In the example we initialize OutSim and use Pythons build-in `vars()` function to dump the content of each packet to the standard output.
 
 ```
 import pyinsim
@@ -184,7 +186,7 @@ pyinsim.run()
 ### Using OutSim and OutGauge with InSim.
 
 
-It is possible to receive OutSim and OutGauge packets while using InSim by specifying a separate UDP port when initializing the InSim connection. This example shows you how to enable OutGauge packets by sending a {{SMALL_SSG}} packet to InSim.
+It is possible to receive OutSim and OutGauge packets while using InSim by specifying a separate UDP port when initializing the InSim connection. This example shows you how to enable OutGauge packets by sending a `SMALL_SSG` packet to InSim.
 
 ```
 import pyinsim
