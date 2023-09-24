@@ -1,4 +1,4 @@
-# InSim
+# InSim Tutorial
 
 Here are several examples of using the library.
 
